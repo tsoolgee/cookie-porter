@@ -11,6 +11,14 @@
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
+.credit {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--accent);
+  margin: 6px 0 2px;
+}
 body {
   font-family: "Segoe UI", Tahoma, sans-serif;
   background: var(--bg);
