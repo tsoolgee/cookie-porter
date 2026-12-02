@@ -1,5 +1,4 @@
 import { buildExport, parseFile, writeAll, readAll } from "./porter.js";
-import { captureOpenTabs, restoreStorage } from "./storage.js";
 import { countSites } from "./util.js";
 
 const $ = (id) => document.getElementById(id);
@@ -77,8 +76,7 @@ async function doExport() {
   const plain = $("noEncrypt").checked;
   const password = plain ? "" : $("exportPass").value;
   if (!plain && password.length < 6) throw new Error("בחר סיסמה של 6 תווים לפחות, או סמן \"בלי הצפנה\"");
-  const { storage, sites } = await captureOpenTabs(INCOGNITO);
-  const { text, cookies, storageSites } = await buildExport(password, storage);
+  const { text, cookies } = await buildExport(password);
   const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
   try {
     const id = await chrome.downloads.download({ url, filename: `cookies_${stamp()}.cookieporter`, conflictAction: "uniquify" });
@@ -86,16 +84,7 @@ async function doExport() {
   } finally {
     URL.revokeObjectURL(url);
   }
-
-  let msg = `נשמרו ${cookies.length} קוקיז ${fromSites(cookies)}`;
-  const captured = sites.filter((s) => storage[s.origin]);
-  if (captured.length) {
-    msg += ` + אחסון מ-${storageSites} אתרים: ` + captured.map((s) => `${s.host} (${s.local} localStorage${s.idb ? ", " + s.idb + " DB" : ""}${s.skipped ? `, ${s.skipped} דולגו` : ""})`).join(" · ");
-  }
-  const failed = sites.filter((s) => s.error);
-  if (failed.length) msg += ` · לא נקרא אחסון מ: ` + failed.map((s) => `${s.host} — ${s.error}`).join("; ");
-  if (!sites.length) msg += " · (לא היו אתרים פתוחים ללכוד מהם אחסון)";
-  return { msg, problems: failed.length > 0 || (sites.length > 0 && !captured.length) };
+  return `נשמרו ${cookies.length} קוקיז ${fromSites(cookies)}`;
 }
 
 async function closeIncognito() {
@@ -112,8 +101,8 @@ $("mode").className = `mode ${INCOGNITO ? "incognito" : "regular"}`;
 $("exportCloseBtn").hidden = !INCOGNITO;
 $("regularExtras").hidden = INCOGNITO;
 $("note").textContent = INCOGNITO
-  ? "הייצוא לוכד גם localStorage ו-IndexedDB (צריך לטלגרם ו-וואטסאפ) מכל האתרים הפתוחים בחלונות האנונימי. \"ייצא וסגור\" מחכה שההורדה תסתיים ורק אז סוגר את האנונימי, וכל הקוקיז והאחסון נמחקים. כל מי שמחזיק בקובץ יכול להתחבר לחשבונות שלך, אז כדאי להצפין אותו."
-  : "הייצוא לוכד קוקיז וגם localStorage ו-IndexedDB (צריך לטלגרם ו-וואטסאפ) מכל האתרים הפתוחים בפרופיל הרגיל. הכל נשאר שמור בדפדפן כרגיל. כדאי להצפין את הקובץ.";
+  ? "הקובץ נשמר בתיקיית ההורדות. \"ייצא וסגור\" מחכה שההורדה תסתיים ורק אז סוגר את כל חלונות האנונימי, וכל הקוקיז נמחקים. כל מי שמחזיק בקובץ יכול להתחבר לחשבונות שלך, אז כדאי להצפין אותו."
+  : "בפרופיל הרגיל הקוקיז שנטענים נשארים שמורים בדפדפן כרגיל. הייצוא כולל את כל הקוקיז של הפרופיל, ולכן כדאי להצפין את הקובץ.";
 
 if (!INCOGNITO) {
   chrome.extension.isAllowedIncognitoAccess().then((allowed) => {
@@ -138,42 +127,23 @@ drop.ondrop = (e) => {
 
 $("importBtn").onclick = () => run($("importMsg"), $("importBtn"), async () => {
   const pass = $("importPass").value;
-  const { cookies, storage } = await parseFile(await $("importFile").files[0].text(), pass);
+  const { cookies } = await parseFile(await $("importFile").files[0].text(), pass);
   const r = await writeAll(cookies);
   if (pass && !$("exportPass").value) $("exportPass").value = pass;
   $("importPass").value = "";
   await reloadTabsFor(cookies);
-
-  let extra = "";
-  const origins = Object.keys(storage);
-  if (origins.length) {
-    const sum = await restoreStorage(storage, INCOGNITO, (o) => flash($("importMsg"), `טוען אחסון של ${new URL(o).hostname}...`, ""));
-    extra = " · אחסון — " + sum.map((s) => {
-      const host = new URL(s.origin).hostname;
-      if (s.error) return `${host} ✗ ${s.error}`;
-      const errs = s.errors?.length ? ` (שגיאות IDB: ${s.errors.join("; ")})` : "";
-      return `${host}: ${s.local} localStorage${s.idb ? ", " + s.idb + " DB" : ""}${errs}`;
-    }).join(" · ");
-  }
   await refreshStats();
   const failed = r.failed ? ` (${r.failed} נכשלו)` : "";
   const expired = r.expired ? ` · ${r.expired} פגי תוקף דולגו` : "";
-  return `התחברת: נטענו ${r.written} קוקיז ${fromSites(cookies)}${failed}${expired}${extra}`;
+  return `התחברת: נטענו ${r.written} קוקיז ${fromSites(cookies)}${failed}${expired}`;
 });
 
 $("noEncrypt").onchange = (e) => { $("exportPass").disabled = e.target.checked; };
-$("exportBtn").onclick = () => run($("exportMsg"), $("exportBtn"), async () => (await doExport()).msg);
-
-let armedClose = false;
+$("exportBtn").onclick = () => run($("exportMsg"), $("exportBtn"), doExport);
 $("exportCloseBtn").onclick = () => run($("exportMsg"), $("exportCloseBtn"), async () => {
-  const { msg, problems } = await doExport();
-  // Don't close while there's a storage problem to read — otherwise the window vanishes with the message.
-  if (problems && !armedClose) {
-    armedClose = true;
-    return msg + " · לא סגרתי את החלון כדי שתוכל לקרוא. לחץ שוב כדי לסגור בכל זאת.";
-  }
+  const text = await doExport();
   await closeIncognito();
-  return msg;
+  return text;
 });
 
 refreshStats();

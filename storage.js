@@ -1,3 +1,12 @@
+// ───────────────────────────────────────────────────────────────────────────
+// DORMANT / EXPERIMENTAL — not wired into the current release.
+// Transfers localStorage + IndexedDB across machines (needed for apps like
+// Telegram and WhatsApp Web, which don't keep their login in cookies).
+// Kept here, inactive, for future use. The shipped extension handles cookies
+// only; nothing imports this file, and the manifest requests no "scripting"
+// permission, so this code never runs until it is explicitly re-enabled.
+// ───────────────────────────────────────────────────────────────────────────
+
 // Runs inside a site's page (via executeScript or directly in tests).
 // Dumps localStorage + all IndexedDB databases into a JSON-safe object.
 // Values that cannot be serialized (e.g. non-extractable CryptoKey) are skipped and counted.

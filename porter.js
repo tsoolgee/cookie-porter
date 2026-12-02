@@ -15,21 +15,18 @@ export async function readAll() {
   return cookies.filter((c) => !isExpired(c, now)).map(stripCookie);
 }
 
-export async function buildExport(password, storage) {
+export async function buildExport(password) {
   const cookies = await readAll();
-  const storageSites = storage ? Object.keys(storage).length : 0;
-  if (!cookies.length && !storageSites) throw new Error("אין קוקיז או אחסון לייצוא");
+  if (!cookies.length) throw new Error("אין קוקיז לייצוא");
   const payload = { cookies };
-  if (storageSites) payload.storage = storage;
   const file = {
     format: "cookie-porter",
     version: 3,
     exportedAt: new Date().toISOString(),
     count: cookies.length,
-    storageSites,
     ...(password ? { encrypted: true, box: await encryptJson(payload, password) } : { encrypted: false, payload }),
   };
-  return { text: JSON.stringify(file), cookies, storageSites };
+  return { text: JSON.stringify(file), cookies };
 }
 
 export async function parseFile(text, password) {
@@ -47,9 +44,9 @@ export async function parseFile(text, password) {
   }
   if (!Array.isArray(payload?.cookies)) throw new Error("תוכן הקובץ פגום");
   const cookies = payload.cookies.filter(isValidCookie).map(stripCookie);
-  const storage = payload.storage && typeof payload.storage === "object" ? payload.storage : {};
-  if (!cookies.length && !Object.keys(storage).length) throw new Error("הקובץ ריק");
-  return { cookies, storage };
+  if (!cookies.length) throw new Error("אין קוקיז בקובץ");
+  // storage (localStorage/IndexedDB) may exist in the file but is ignored in this release.
+  return { cookies };
 }
 
 export async function writeAll(cookies) {
