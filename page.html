@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+  <meta charset="UTF-8">
+  <title>Cookie Porter</title>
+  <link rel="icon" href="icons/icon48.png">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { max-width: 560px; margin: 0 auto; padding: 28px 16px; }
+    .grid { display: grid; gap: 14px; margin-top: 16px; }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .status { font-size: 13px; color: var(--muted); }
+    .status b { color: var(--text); }
+    .mode { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+    .mode.incognito { background: rgba(233, 69, 96, 0.15); color: var(--accent); }
+    .mode.regular { background: rgba(78, 204, 163, 0.15); color: var(--ok); }
+    h2 { display: flex; align-items: center; gap: 8px; }
+    .step {
+      width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #fff;
+      display: inline-grid; place-items: center; font-size: 12px;
+    }
+    .drop {
+      display: block; border: 2px dashed var(--line); border-radius: 10px; padding: 18px;
+      text-align: center; cursor: pointer; color: var(--muted);
+    }
+    .drop.over, .drop:hover { border-color: var(--accent); color: var(--text); }
+    .drop b { display: block; color: var(--text); direction: ltr; margin-top: 4px; }
+    .drop input { display: none; }
+    .actions { display: flex; gap: 8px; }
+    .actions .btn { flex: 1; }
+  </style>
+</head>
+<body>
+  <h1><img src="icons/icon48.png" alt="">Cookie Porter</h1>
+
+  <div class="grid">
+    <div class="top">
+      <span class="status" id="stats"></span>
+      <span class="mode" id="mode"></span>
+    </div>
+
+    <section class="panel stack">
+      <h2><span class="step">1</span>כניסה — טען קובץ</h2>
+      <label class="drop" id="drop">
+        <input type="file" id="importFile" accept=".cookieporter,.json">
+        גרור לכאן קובץ ‎.cookieporter‎ או לחץ לבחירה
+        <b id="fileName"></b>
+      </label>
+      <input type="password" id="importPass" placeholder="סיסמה (אם הקובץ מוצפן)" autocomplete="off">
+      <button class="btn primary" id="importBtn" disabled>טען והתחבר</button>
+      <div class="msg" id="importMsg"></div>
+    </section>
+
+    <section class="panel stack">
+      <h2><span class="step">2</span>יציאה — שמור קובץ חדש</h2>
+      <input type="password" id="exportPass" placeholder="סיסמה לקובץ (6 תווים לפחות)" autocomplete="new-password">
+      <label class="check"><input type="checkbox" id="noEncrypt">בלי הצפנה (לא מומלץ)</label>
+      <div class="actions">
+        <button class="btn primary" id="exportCloseBtn">ייצא וסגור את האנונימי</button>
+        <button class="btn" id="exportBtn">ייצא בלבד</button>
+      </div>
+      <div class="msg" id="exportMsg"></div>
+    </section>
+
+    <div class="stack" id="regularExtras" hidden>
+      <button class="btn ghost" id="openIncognito">פתח את העמוד בחלון אנונימי</button>
+      <div class="warn" id="notAllowed" hidden>
+        כדי לעבוד באנונימי צריך לסמן "אפשר במצב אנונימי" בהגדרות התוסף.
+        <button class="btn small" id="openSettings">פתח הגדרות תוסף</button>
+      </div>
+    </div>
+
+    <p class="muted" id="note"></p>
+  </div>
+
+  <script type="module" src="page.js"></script>
+</body>
+</html>

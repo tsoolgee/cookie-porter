@@ -1,0 +1,75 @@
+:root {
+  --bg: #14161f;
+  --panel: #1d2030;
+  --line: #2c3046;
+  --text: #e6e8ef;
+  --muted: #9097ad;
+  --accent: #e94560;
+  --ok: #4ecca3;
+  --warn: #f5b041;
+  --radius: 10px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+body {
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.45;
+}
+h1 { font-size: 17px; display: flex; align-items: center; gap: 8px; }
+h1 img { width: 22px; height: 22px; }
+h2 { font-size: 14px; margin-bottom: 8px; }
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px;
+}
+.muted { color: var(--muted); font-size: 12px; }
+.btn {
+  display: block;
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--line);
+  color: var(--text);
+}
+.btn:hover:not(:disabled) { filter: brightness(1.15); }
+.btn:disabled { opacity: 0.5; cursor: default; }
+.btn.primary { background: var(--accent); color: #fff; }
+.btn.ghost { background: transparent; border-color: var(--line); }
+.btn.small { width: auto; display: inline-block; padding: 4px 10px; font-size: 12px; }
+input[type="text"], input[type="password"], input[type="file"] {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+input[type="file"] { font-size: 12px; }
+.warn {
+  background: rgba(245, 176, 65, 0.12);
+  border: 1px solid var(--warn);
+  color: var(--warn);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+}
+.warn button { margin-top: 6px; }
+.msg { min-height: 18px; font-size: 12px; text-align: center; }
+.msg.ok { color: var(--ok); }
+.msg.err { color: var(--accent); }
+.stack > * + * { margin-top: 8px; }
+.row { display: flex; gap: 8px; align-items: center; }
+.row > input { flex: 1; }
+.check { display: flex; gap: 6px; align-items: center; font-size: 13px; }
+a.link { color: var(--muted); font-size: 12px; text-decoration: none; cursor: pointer; }
+a.link:hover { color: var(--text); }
