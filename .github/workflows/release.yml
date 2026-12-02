@@ -1,0 +1,37 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build root-level zip
+        run: |
+          zip -r cookie-porter.zip \
+            manifest.json background.js crypto.js page.html page.js \
+            porter.js storage.js styles.css util.js README.md LICENSE icons
+
+      - name: Publish release with the zip asset
+        uses: softprops/action-gh-release@v2
+        with:
+          files: cookie-porter.zip
+          body: |
+            העברת התחברות (קוקיז) בין מחשבים דרך קובץ מוצפן.
+            שימושי במיוחד בחדרי מחשבים ובמחשבים ציבוריים.
+
+            התקנה:
+            1. הורד את cookie-porter.zip וחלץ לתיקייה (הקבצים בשורש — נטען ישירות).
+            2. פתח chrome://extensions, הפעל "מצב מפתחים".
+            3. "טען תוסף לא ארוז" ובחר את התיקייה.
+            4. סמן "אפשר במצב אנונימי".
+
+            גרסה זו מעבירה קוקיז בלבד.
