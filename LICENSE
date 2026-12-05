@@ -1,35 +1,28 @@
-Cookie Porter — רישיון קנייני
-Copyright (c) 2026 TSOOLGEE. כל הזכויות שמורות.
+MIT License
 
-הקוד והקבצים בפרויקט זה ("התוכנה") הם רכושו הבלעדי של בעל הזכויות
-ומוגנים בזכויות יוצרים. הרישיון הזה מעניק זכות מוגבלת בלבד, בכפוף
-לתנאים הבאים.
+Copyright (c) 2026 tsoolgee
 
-מותר:
-  - להתקין ולהריץ את התוכנה לשימוש אישי.
+Additional attribution requirement:
+Any distributed or publicly deployed version of this software,
+and any derivative work, must display a visible credit
+"Based on software by tsoolgee — https://github.com/tsoolgee"
+in every window and screen of its user interface.
 
-אסור, ללא אישור מראש ובכתב מבעל הזכויות:
-  - להעתיק, לשכפל או להפיץ את התוכנה או חלקים ממנה, בכל מדיה.
-  - לשנות, לערוך, לתרגם או ליצור יצירות נגזרות המבוססות על התוכנה.
-  - לבצע הנדסה לאחור, פירוק (decompile) או חילוץ קוד מקור, פרט למותר
-    במפורש בדין שלא ניתן להתנות עליו.
-  - למכור, להשכיר, להעניק רישיון משנה או להעמיד את התוכנה לרשות צד שלישי.
-  - להסיר או לשנות הודעות זכויות יוצרים או את הרישיון הזה.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-חובת ייחוס (קרדיט):
-  - כל העתקה, פיצול (fork), הפצה, גרסה מתוקנת או נגזרת של התוכנה חייבת
-    להציג בכל מסך ובכל ממשק שלה קרדיט גדול, בולט וקריא הנושא את הכיתוב
-    "TSOOLGEE.UK".
-  - חובה זו חלה על כל פורק ועל כל מעתיק, ללא יוצא מן הכלל. אין להסיר,
-    להסתיר, להקטין או לטשטש את הקרדיט. זהו תנאי יסודי לכל זכות המוענקת
-    ברישיון זה, והפרתו מבטלת מאליה כל זכות כאמור.
-  - התוכנה המקורית של בעל הזכויות עצמו פטורה מחובה זו; החובה חלה על כל
-    עותק, פורק או גרסה שאינם המקור.
+The above copyright notice, this permission notice, and the attribution
+requirement above shall be included in all copies or substantial portions
+of the Software.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
-OR IMPLIED. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM, OUT OF OR IN CONNECTION
-WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-התוכנה מועברת כמות שהיא, ללא כל אחריות. השימוש בה הוא על אחריות המשתמש
-בלבד, לרבות כל סיכון הנובע מטיפול בקוקיז ובנתוני התחברות.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
