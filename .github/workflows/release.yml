@@ -17,7 +17,7 @@ jobs:
       - name: Build root-level zip
         run: |
           zip -r cookie-porter.zip \
-            manifest.json background.js crypto.js page.html page.js \
+            manifest.json background.js cloud.js crypto.js page.html page.js \
             porter.js storage.js styles.css util.js README.md LICENSE icons
 
       - name: Publish release with the zip asset
@@ -25,7 +25,7 @@ jobs:
         with:
           files: cookie-porter.zip
           body: |
-            העברת התחברות (קוקיז) בין מחשבים דרך קובץ מוצפן.
+            העברת התחברות (קוקיז) בין מחשבים דרך קובץ מוצפן — מקומית או דרך שרת Zero-Knowledge.
             שימושי במיוחד בחדרי מחשבים ובמחשבים ציבוריים.
 
             התקנה:
