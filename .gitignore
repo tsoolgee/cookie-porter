@@ -1,8 +1,9 @@
-# NEVER commit exported cookie/session files — they contain live login tokens
-*.cookieporter
-cookies_*.json
-
-# OS / editor noise
 .DS_Store
 Thumbs.db
-*.log
+*.cookieporter
+*.cookieporter.json
+*.zip
+cookies*.json
+server/node_modules/
+server/data/
+server/.env

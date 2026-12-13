@@ -38,27 +38,105 @@
       <span class="mode" id="mode"></span>
     </div>
 
+    <div class="tabs" role="tablist">
+      <button class="tab active" id="tabLocal" type="button">קובץ מקומי</button>
+      <button class="tab" id="tabCloud" type="button">ענן מוצפן (שרת)</button>
+    </div>
+
+    <section class="panel stack" id="cloudAuthPanel" hidden>
+      <h2><span class="step">0</span>התחברות לשרת (Zero-Knowledge)</h2>
+      <p class="muted">סיסמת השרת משמשת לזיהוי בלבד. סיסמת ההצפנה המקומית לעולם לא נשלחת לשרת.</p>
+
+      <div class="stack" id="cloudLoginForm">
+        <input type="url" id="serverUrl" placeholder="כתובת שרת HTTPS (למשל https://sync.example.com)" dir="ltr" autocomplete="off">
+        <div class="row">
+          <input type="text" id="cloudUser" placeholder="שם משתמש" dir="ltr" autocomplete="off">
+          <input type="password" id="cloudPass" placeholder="סיסמת שרת (10+ תווים)" autocomplete="off">
+        </div>
+        <input type="text" id="cloudTotp" placeholder="קוד 2FA (6 ספרות)" inputmode="numeric" maxlength="6" dir="ltr" hidden autocomplete="one-time-code">
+        <div class="actions">
+          <button class="btn primary" id="cloudLoginBtn" type="button">התחבר לשרת</button>
+          <button class="btn" id="cloudRegisterBtn" type="button">צור חשבון חדש</button>
+        </div>
+      </div>
+
+      <div class="stack" id="cloudSessionBox" hidden>
+        <div class="top">
+          <span class="status" id="cloudSessionInfo"></span>
+          <div class="row" style="flex:0 0 auto;">
+            <button class="btn small ghost" id="toggle2faBtn" type="button">הגדרות 2FA</button>
+            <button class="btn small" id="cloudLogoutBtn" type="button">התנתק</button>
+          </div>
+        </div>
+
+        <div class="panel stack" id="totpPanel" hidden>
+          <p class="muted" id="totpStatusText"></p>
+          <div id="totpSetupArea" class="stack" hidden>
+            <div class="mono-box" id="totpSecretBox" dir="ltr"></div>
+            <input type="text" id="totpVerifyInput" placeholder="הזן קוד 6 ספרות מאפליקציית האימות" inputmode="numeric" maxlength="6" dir="ltr" autocomplete="off">
+            <button class="btn primary small" id="enable2faBtn" type="button">אשר והפעל 2FA</button>
+          </div>
+          <div id="totpDisableArea" class="stack" hidden>
+            <input type="password" id="totpDisablePass" placeholder="סיסמת שרת נוכחית" autocomplete="off">
+            <input type="text" id="totpDisableCode" placeholder="קוד 2FA נוכחי" inputmode="numeric" maxlength="6" dir="ltr" autocomplete="off">
+            <button class="btn small" id="disable2faBtn" type="button">בטל 2FA</button>
+          </div>
+          <div class="msg" id="totpMsg"></div>
+        </div>
+      </div>
+      <div class="msg" id="cloudAuthMsg"></div>
+    </section>
+
     <section class="panel stack">
-      <h2><span class="step">1</span>כניסה — טען קובץ</h2>
-      <label class="drop" id="drop">
-        <input type="file" id="importFile" accept=".cookieporter,.json">
-        גרור לכאן קובץ ‎.cookieporter‎ או לחץ לבחירה
-        <b id="fileName"></b>
-      </label>
-      <input type="password" id="importPass" placeholder="סיסמה (אם הקובץ מוצפן)" autocomplete="off">
-      <button class="btn primary" id="importBtn" disabled>טען והתחבר</button>
+      <h2><span class="step">1</span><span id="step1Title">כניסה — טען קובץ</span></h2>
+
+      <div class="stack" id="localImportBox">
+        <label class="drop" id="drop">
+          <input type="file" id="importFile" accept=".cookieporter,.json">
+          גרור לכאן קובץ ‎.cookieporter‎ או לחץ לבחירה
+          <b id="fileName"></b>
+        </label>
+        <input type="password" id="importPass" placeholder="סיסמה (אם הקובץ מוצפן)" autocomplete="off">
+        <button class="btn primary" id="importBtn" disabled>טען והתחבר</button>
+      </div>
+
+      <div class="stack" id="cloudImportBox" hidden>
+        <div class="row">
+          <span class="status" id="cloudVaultInfo">התחבר לשרת כדי לבדוק שמירה בענן</span>
+          <select id="cloudVersionSelect" hidden></select>
+        </div>
+        <input type="password" id="cloudDecryptPass" placeholder="סיסמת הצפנה מקומית (לא נשלחת לשרת)" autocomplete="off">
+        <button class="btn primary" id="cloudImportBtn" disabled>הורד, פענח והתחבר</button>
+      </div>
+
       <div class="msg" id="importMsg"></div>
     </section>
 
     <section class="panel stack">
-      <h2><span class="step">2</span>יציאה — שמור קובץ חדש</h2>
-      <input type="password" id="exportPass" placeholder="סיסמה לקובץ (6 תווים לפחות, מומלץ 12+)" autocomplete="new-password">
+      <h2><span class="step">2</span><span id="step2Title">יציאה — שמור קובץ חדש</span></h2>
+      <input type="password" id="exportPass" placeholder="סיסמת הצפנה מקומית (6+ תווים, לענן חובה 12+)" autocomplete="new-password">
       <div class="strength" id="passStrength"></div>
-      <label class="check"><input type="checkbox" id="noEncrypt">בלי הצפנה (לא מומלץ)</label>
-      <div class="actions">
+      <label class="check" id="noEncryptRow"><input type="checkbox" id="noEncrypt">בלי הצפנה (לא מומלץ)</label>
+
+      <div class="actions" id="localExportActions">
         <button class="btn primary" id="exportCloseBtn">ייצא וסגור את האנונימי</button>
         <button class="btn" id="exportBtn">ייצא בלבד</button>
       </div>
+
+      <div class="stack" id="cloudExportBox" hidden>
+        <div class="actions">
+          <button class="btn primary" id="cloudExportCloseBtn" disabled>שמור בענן, התנתק וסגור את האנונימי</button>
+          <button class="btn" id="cloudExportBtn" disabled>שמור בענן בלבד</button>
+        </div>
+        <div class="warn" id="cloudConflictBox" hidden>
+          הכספת בענן עודכנה ממכשיר אחר. אפשר לרענן מידע מהשרת או לאשר דריסה של הגרסה בענן.
+          <div class="actions" style="margin-top:6px;">
+            <button class="btn small" id="cloudRefreshBtn" type="button">רענן גרסה מהשרת</button>
+            <button class="btn small primary" id="cloudForceBtn" type="button">דרוס גרסה בענן</button>
+          </div>
+        </div>
+      </div>
+
       <div class="msg" id="exportMsg"></div>
     </section>
 

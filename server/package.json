@@ -1,0 +1,17 @@
+{
+  "name": "cookie-porter-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-knowledge encrypted vault sync server for Cookie Porter",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@noble/hashes": "^1.7.1"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
