@@ -1,4 +1,5 @@
 import { buildExport, parseFile, writeAll, readAll } from "./porter.js";
+import { evaluatePasswordStrength } from "./crypto.js";
 import { countSites } from "./util.js";
 
 const $ = (id) => document.getElementById(id);
@@ -42,6 +43,18 @@ function setFile(file) {
   $("importFile").files = dt.files;
   $("fileName").textContent = file?.name || "";
   $("importBtn").disabled = !file;
+}
+
+function updateStrength() {
+  const el = $("passStrength");
+  if ($("noEncrypt").checked || !$("exportPass").value) {
+    el.textContent = "";
+    el.className = "strength";
+    return;
+  }
+  const s = evaluatePasswordStrength($("exportPass").value);
+  el.textContent = `חוזק סיסמה: ${s.label}`;
+  el.className = `strength ${s.kind}`;
 }
 
 async function reloadTabsFor(cookies) {
@@ -88,6 +101,9 @@ async function doExport() {
 }
 
 async function closeIncognito() {
+  $("importPass").value = "";
+  $("exportPass").value = "";
+  updateStrength();
   const me = await chrome.windows.getCurrent();
   const wins = (await chrome.windows.getAll()).filter((w) => w.incognito);
   for (const w of wins) if (w.id !== me.id) await chrome.windows.remove(w.id);
@@ -95,7 +111,6 @@ async function closeIncognito() {
 }
 
 // ---------- mode-specific UI ----------
-
 $("mode").textContent = INCOGNITO ? "אנונימי" : "פרופיל רגיל";
 $("mode").className = `mode ${INCOGNITO ? "incognito" : "regular"}`;
 $("exportCloseBtn").hidden = !INCOGNITO;
@@ -114,7 +129,6 @@ if (!INCOGNITO) {
 }
 
 // ---------- import / export ----------
-
 $("importFile").onchange = () => setFile($("importFile").files[0]);
 const drop = $("drop");
 drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("over"); };
@@ -131,6 +145,7 @@ $("importBtn").onclick = () => run($("importMsg"), $("importBtn"), async () => {
   const r = await writeAll(cookies);
   if (pass && !$("exportPass").value) $("exportPass").value = pass;
   $("importPass").value = "";
+  updateStrength();
   await reloadTabsFor(cookies);
   await refreshStats();
   const failed = r.failed ? ` (${r.failed} נכשלו)` : "";
@@ -138,7 +153,11 @@ $("importBtn").onclick = () => run($("importMsg"), $("importBtn"), async () => {
   return `התחברת: נטענו ${r.written} קוקיז ${fromSites(cookies)}${failed}${expired}`;
 });
 
-$("noEncrypt").onchange = (e) => { $("exportPass").disabled = e.target.checked; };
+$("exportPass").oninput = updateStrength;
+$("noEncrypt").onchange = (e) => {
+  $("exportPass").disabled = e.target.checked;
+  updateStrength();
+};
 $("exportBtn").onclick = () => run($("exportMsg"), $("exportBtn"), doExport);
 $("exportCloseBtn").onclick = () => run($("exportMsg"), $("exportCloseBtn"), async () => {
   const text = await doExport();

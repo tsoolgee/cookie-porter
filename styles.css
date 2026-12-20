@@ -73,3 +73,7 @@ input[type="file"] { font-size: 12px; }
 .check { display: flex; gap: 6px; align-items: center; font-size: 13px; }
 a.link { color: var(--muted); font-size: 12px; text-decoration: none; cursor: pointer; }
 a.link:hover { color: var(--text); }
+.strength { font-size: 11px; min-height: 15px; color: var(--muted); }
+.strength.strong, .strength.good { color: var(--ok); }
+.strength.fair { color: var(--warn); }
+.strength.weak { color: var(--accent); }

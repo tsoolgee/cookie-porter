@@ -32,7 +32,6 @@
 </head>
 <body>
   <h1><img src="icons/icon48.png" alt="">Cookie Porter</h1>
-
   <div class="grid">
     <div class="top">
       <span class="status" id="stats"></span>
@@ -53,7 +52,8 @@
 
     <section class="panel stack">
       <h2><span class="step">2</span>יציאה — שמור קובץ חדש</h2>
-      <input type="password" id="exportPass" placeholder="סיסמה לקובץ (6 תווים לפחות)" autocomplete="new-password">
+      <input type="password" id="exportPass" placeholder="סיסמה לקובץ (6 תווים לפחות, מומלץ 12+)" autocomplete="new-password">
+      <div class="strength" id="passStrength"></div>
       <label class="check"><input type="checkbox" id="noEncrypt">בלי הצפנה (לא מומלץ)</label>
       <div class="actions">
         <button class="btn primary" id="exportCloseBtn">ייצא וסגור את האנונימי</button>
@@ -72,7 +72,6 @@
 
     <p class="muted" id="note"></p>
   </div>
-
   <script type="module" src="page.js"></script>
 </body>
 </html>
